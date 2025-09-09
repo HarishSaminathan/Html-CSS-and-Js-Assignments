@@ -1,0 +1,125 @@
+/* =======================
+   Background gradient
+======================= */
+body {
+    font-family: "Poppins", sans-serif;
+    background-image: url("/home/admin/Downloads/Form/img.webp");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    height: 100vh;
+    margin: 0;
+  }
+  
+  /* =======================
+     Glass effect container
+  ======================= */
+  .glass-container {
+    background: rgba(255, 255, 255, 0.6);     /* lighter glass */
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 360px;
+  
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  
+    text-align: center;
+    color: #222;                              /* darker text */
+  }
+  
+  .glass-container h2 {
+    margin-bottom: 20px;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: #111;                              /* very dark */
+  }
+  
+  /* =======================
+     Input styling
+  ======================= */
+  .form-group {
+    margin-bottom: 18px;
+    position: relative;
+  }
+  
+  input {
+    width: 93%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+  
+    background: rgba(255, 255, 255, 0.8);
+    color: #111;                              /* dark text inside input */
+    font-size: 15px;
+  
+    outline: none;
+    transition: all 0.3s ease;
+  }
+  
+  input::placeholder {
+    color: rgba(0, 0, 0, 0.5);                 /* darker placeholder */
+  }
+  
+  /* Glow effect on focus */
+  input:focus {
+    border-color: #555;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* =======================
+     Valid / Invalid states
+  ======================= */
+  input.user-touched:valid {
+    border-color: #00cc66;
+    box-shadow: 0 0 8px #00cc66;
+  }
+  
+  input.user-touched:invalid {
+    border-color: #ff3355;
+    box-shadow: 0 0 8px #ff3355;
+  }
+  
+  /* Error messages */
+  small {
+    color: #b30000;                            /* dark red error text */
+    display: none;
+    font-size: 12px;
+    text-align: left;
+    margin-top: 4px;
+  }
+  
+  /* Show error message only if invalid and touched */
+  input.user-touched:invalid + small {
+    display: block;
+  }
+  
+  /* =======================
+     Submit button
+  ======================= */
+  .btn {
+    width: 100%;
+    padding: 14px;
+  
+    background: linear-gradient(90deg, #ff758c, #ff7eb3);
+    border: none;
+    border-radius: 14px;
+  
+    color: #fff;                               /* button text white */
+    font-size: 16px;
+    font-weight: bold;
+  
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  }
+  
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 120, 180, 0.6);
+  }
+  

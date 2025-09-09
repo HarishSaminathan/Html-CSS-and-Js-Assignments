@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unique Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glass-container">
+    <h2>✨ Register Now</h2>
+
+    <form novalidate>
+      <!-- Full Name -->
+      <div class="form-group">
+        <input 
+          type="text" 
+          id="fullname" 
+          name="fullname" 
+          placeholder="Full Name"
+          pattern="[A-Za-z ]{3,}" 
+          required
+        >
+        <small>Only alphabets, min 3 characters</small>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="Email" 
+          required
+        >
+        <small>Enter a valid email</small>
+      </div>
+
+      <!-- Phone Number -->
+      <div class="form-group">
+        <input 
+          type="tel" 
+          id="phone" 
+          name="phone" 
+          placeholder="Phone Number"
+          pattern="[0-9]{10}" 
+          required
+        >
+        <small>Must be 10 digits</small>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          placeholder="Password"
+          pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}" 
+          required
+        >
+        <small>At least 8 chars with upper, lower, number, special char</small>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <input 
+          type="password" 
+          id="confirm" 
+          name="confirm" 
+          placeholder="Confirm Password" 
+          required
+        >
+        <small>Passwords must match</small>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn">🚀 Create Account</button>
+    </form>
+  </div>
+
+  <script>
+    // Add "user-touched" class when user interacts with inputs
+    document.querySelectorAll("input").forEach(input => {
+      input.addEventListener("blur", () => {
+        input.classList.add("user-touched");
+      });
+    });
+
+    // Password match validation
+    const password = document.getElementById("password");
+    const confirm = document.getElementById("confirm");
+
+    confirm.addEventListener("input", () => {
+      if (confirm.value === password.value) {
+        confirm.setCustomValidity("");
+      } else {
+        confirm.setCustomValidity("Passwords do not match");
+      }
+    });
+  </script>
+</body>
+</html>
