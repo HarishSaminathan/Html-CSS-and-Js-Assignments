@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alien Registration Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #1a1a2e;
+      background-image: url('background.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.8), 0 0 20px rgba(0, 255, 255, 0.5);
+      font-weight: bold;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.3);
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      backdrop-filter: blur(5px);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+
+    .error {
+      color: #ef4444;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .error.show {
+      display: block;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-btn {
+      flex: 1;
+      background: #3b82f6;
+      color: white;
+    }
+
+    .submit-btn:hover {
+      background: #2563eb;
+    }
+
+    .reset-btn {
+      padding: 0.75rem 1.5rem;
+      background: #d1d5db;
+      color: #333;
+    }
+
+    .reset-btn:hover {
+      background: #9ca3af;
+    }
+
+    .success-message {
+      display: none;
+      background: #d1fae5;
+      border: 2px solid #10b981;
+      padding: 2rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .success-message h2 {
+      color: #065f46;
+      margin-bottom: 1rem;
+    }
+
+    .success-message button {
+      margin-top: 1rem;
+      background: #3b82f6;
+      color: white;
+      padding: 0.75rem 1.5rem;
+    }
+
+    .success-message button:hover {
+      background: #2563eb;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛸 Alien Registration</h1>
+
+  <div id="successMessage" class="success-message">
+    <h2>✅ Success!</h2>
+    <p>Welcome to Earth</p>
+    <button onclick="resetForm()">New Registration</button>
+  </div>
+
+  <div id="formContainer" class="form-container">
+    <div class="form-group">
+      <label for="planetName">Planet Name</label>
+      <input type="text" id="planetName" name="planetName">
+      <div class="error" id="planetNameError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="antennaCount">Antenna Count</label>
+      <input type="number" id="antennaCount" name="antennaCount">
+      <div class="error" id="antennaCountError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="alienId">Alien ID</label>
+      <input type="text" id="alienId" name="alienId">
+      <div class="error" id="alienIdError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="favoritePhrase">Favorite Phrase</label>
+      <input type="text" id="favoritePhrase" name="favoritePhrase">
+      <div class="error" id="favoritePhraseError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="landingDate">Landing Date</label>
+      <input type="date" id="landingDate" name="landingDate">
+      <div class="error" id="landingDateError"></div>
+    </div>
+
+    <div class="button-group">
+      <button class="submit-btn" onclick="handleSubmit()">Submit</button>
+      <button class="reset-btn" onclick="resetForm()">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    function clearErrors() {
+      const errors = document.querySelectorAll('.error');
+      errors.forEach(error => {
+        error.classList.remove('show');
+        error.textContent = '';
+      });
+    }
+
+    function showError(fieldId, message) {
+      const errorElement = document.getElementById(fieldId + 'Error');
+      errorElement.textContent = message;
+      errorElement.classList.add('show');
+    }
+
+    function validate() {
+      clearErrors();
+      let isValid = true;
+
+      const planetName = document.getElementById('planetName').value;
+      const hasVowel = /[aeiouAEIOU]/.test(planetName);
+      const hasDigit = /\d/.test(planetName);
+      if (!planetName) {
+        showError('planetName', 'Required');
+        isValid = false;
+      } else if (!hasVowel || !hasDigit) {
+        showError('planetName', 'Need vowel + digit');
+        isValid = false;
+      }
+
+      const antennaCount = document.getElementById('antennaCount').value;
+      if (!antennaCount) {
+        showError('antennaCount', 'Required');
+        isValid = false;
+      } else if (parseInt(antennaCount) % 2 !== 0) {
+        showError('antennaCount', 'Must be even');
+        isValid = false;
+      }
+
+      const alienId = document.getElementById('alienId').value;
+      const idPattern = /^[A-Z]{3}-[A-Z]{2}_\d{4}@[A-Z]{3}$/;
+      if (!alienId) {
+        showError('alienId', 'Required');
+        isValid = false;
+      } else if (!idPattern.test(alienId)) {
+        showError('alienId', 'Wrong format (ABC-XY_1234@UFO)');
+        isValid = false;
+      }
+
+      const favoritePhrase = document.getElementById('favoritePhrase').value;
+      const hasPunctuation = /[\p{P}\p{S}\p{Emoji}]/u.test(favoritePhrase);
+      if (!favoritePhrase) {
+        showError('favoritePhrase', 'Required');
+        isValid = false;
+      } else if (!hasPunctuation) {
+        showError('favoritePhrase', 'Need emoji or punctuation');
+        isValid = false;
+      }
+
+      const landingDate = document.getElementById('landingDate').value;
+      if (!landingDate) {
+        showError('landingDate', 'Required');
+        isValid = false;
+      } else {
+        const selected = new Date(landingDate);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (selected < today) {
+          showError('landingDate', 'Cannot be past');
+          isValid = false;
+        }
+      }
+
+      return isValid;
+    }
+
+    function handleSubmit() {
+      if (validate()) {
+        document.getElementById('formContainer').classList.add('hidden');
+        document.getElementById('successMessage').classList.add('show');
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('planetName').value = '';
+      document.getElementById('antennaCount').value = '';
+      document.getElementById('alienId').value = '';
+      document.getElementById('favoritePhrase').value = '';
+      document.getElementById('landingDate').value = '';
+      clearErrors();
+      document.getElementById('formContainer').classList.remove('hidden');
+      document.getElementById('successMessage').classList.remove('show');
+    }
+
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', function() {
+        const errorElement = document.getElementById(this.id + 'Error');
+        if (errorElement.classList.contains('show')) {
+          errorElement.classList.remove('show');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
